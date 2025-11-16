@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build LeetCode C++",
+      "type": "shell",
+      "options": {
+        "cwd": "/home/hartvi/leetcode/build"   // <-- change if needed
+      },
+      "command": "cmake --build .",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "List binaries",
+      "type": "shell",
+      "options": {
+        "cwd": "/home/hartvi/leetcode/build"
+      },
+      "command": "find . -maxdepth 1 -type f -executable -printf \"%f\n\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build and Show Binaries",
+      "dependsOn": [
+        "Build LeetCode C++",
+        "List binaries"
+      ]
+    }
+  ]
+}
